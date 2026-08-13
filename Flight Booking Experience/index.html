@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlyEasy - Flight Booking</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ✈️ FlyEasy
+        </div>
+
+        <div class="nav-links">
+            <a href="#search">Search Flights</a>
+            <a href="#flights">Flights</a>
+            <a href="#booking">My Booking</a>
+        </div>
+
+        <button class="login-btn">Login</button>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Find Your Perfect Flight ✈️</h1>
+
+            <p>
+                Search, compare and book flights easily.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SEARCH -->
+
+    <section id="search" class="search-container">
+
+        <div class="trip-tabs">
+
+            <button class="active">Round Trip</button>
+            <button>One Way</button>
+            <button>Multi City</button>
+
+        </div>
+
+
+        <div class="search-box">
+
+            <div class="input-group">
+
+                <label>From</label>
+
+                <input
+                    id="from"
+                    type="text"
+                    placeholder="Hyderabad"
+                >
+
+            </div>
+
+
+            <button class="swap" onclick="swapLocations()">
+                ⇄
+            </button>
+
+
+            <div class="input-group">
+
+                <label>To</label>
+
+                <input
+                    id="to"
+                    type="text"
+                    placeholder="Delhi"
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Departure</label>
+
+                <input
+                    id="departure"
+                    type="date"
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Return</label>
+
+                <input
+                    id="returnDate"
+                    type="date"
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Passengers</label>
+
+                <select id="passengers">
+
+                    <option>1 Passenger</option>
+                    <option>2 Passengers</option>
+                    <option>3 Passengers</option>
+                    <option>4 Passengers</option>
+
+                </select>
+
+            </div>
+
+
+            <button class="search-btn" onclick="searchFlights()">
+                Search Flights
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN -->
+
+    <main>
+
+        <!-- FILTER -->
+
+        <section id="flights" class="flight-section">
+
+            <div class="flight-header">
+
+                <div>
+                    <h2>Available Flights</h2>
+                    <p id="resultText">
+                        6 flights found
+                    </p>
+                </div>
+
+
+                <div class="sort">
+
+                    <label>Sort by:</label>
+
+                    <select id="sortSelect" onchange="sortFlights()">
+
+                        <option value="price">
+                            Cheapest
+                        </option>
+
+                        <option value="duration">
+                            Shortest Duration
+                        </option>
+
+                        <option value="departure">
+                            Departure Time
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="content-grid">
+
+                <!-- FILTER SIDEBAR -->
+
+                <aside class="filters">
+
+                    <h3>Filters</h3>
+
+                    <div class="filter-group">
+
+                        <h4>Airlines</h4>
+
+                        <label>
+                            <input type="checkbox"
+                                   value="SkyJet"
+                                   onchange="filterFlights()">
+                            SkyJet
+                        </label>
+
+                        <label>
+                            <input type="checkbox"
+                                   value="Air India"
+                                   onchange="filterFlights()">
+                            Air India
+                        </label>
+
+                        <label>
+                            <input type="checkbox"
+                                   value="IndiGo"
+                                   onchange="filterFlights()">
+                            IndiGo
+                        </label>
+
+                    </div>
+
+
+                    <div class="filter-group">
+
+                        <h4>Price</h4>
+
+                        <label>
+                            <input type="checkbox"
+                                   value="under3000"
+                                   onchange="filterFlights()">
+                            Under ₹3,000
+                        </label>
+
+                        <label>
+                            <input type="checkbox"
+                                   value="3000to5000"
+                                   onchange="filterFlights()">
+                            ₹3,000 - ₹5,000
+                        </label>
+
+                    </div>
+
+
+                    <div class="filter-group">
+
+                        <h4>Stops</h4>
+
+                        <label>
+                            <input type="checkbox">
+                            Non-stop
+                        </label>
+
+                        <label>
+                            <input type="checkbox">
+                            1 Stop
+                        </label>
+
+                    </div>
+
+                </aside>
+
+
+                <!-- FLIGHTS -->
+
+                <div id="flightList">
+
+                    <!-- FLIGHT 1 -->
+
+                    <div class="flight-card"
+                         data-airline="IndiGo"
+                         data-price="2799"
+                         data-duration="2.10">
+
+                        <div class="airline">
+
+                            <div class="airline-logo">
+                                🔵
+                            </div>
+
+                            <div>
+                                <b>IndiGo</b>
+                                <p>6E 234</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="time">
+
+                            <strong>06:30</strong>
+                            <span>HYD</span>
+
+                        </div>
+
+
+                        <div class="duration">
+
+                            <span>2h 10m</span>
+
+                            <div class="line"></div>
+
+                            <small>Non-stop</small>
+
+                        </div>
+
+
+                        <div class="time">
+
+                            <strong>08:40</strong>
+                            <span>DEL</span>
+
+                        </div>
+
+
+                        <div class="price">
+
+                            <strong>₹2,799</strong>
+
+                            <small>per passenger</small>
+
+                            <button onclick="selectFlight(2799)">
+                                Select
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FLIGHT 2 -->
+
+                    <div class="flight-card"
+                         data-airline="Air India"
+                         data-price="3999"
+                         data-duration="2.30">
+
+                        <div class="airline">
+
+                            <div class="airline-logo">
+                                🔴
+                            </div>
+
+                            <div>
+                                <b>Air India</b>
+                                <p>AI 543</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="time">
+
+                            <strong>09:15</strong>
+                            <span>HYD</span>
+
+                        </div>
+
+
+                        <div class="duration">
+
+                            <span>2h 30m</span>
+
+                            <div class="line"></div>
+
+                            <small>Non-stop</small>
+
+                        </div>
+
+
+                        <div class="time">
+
+                            <strong>11:45</strong>
+                            <span>DEL</span>
+
+                        </div>
+
+
+                        <div class="price">
+
+                            <strong>₹3,999</strong>
+
+                            <small>per passenger</small>
+
+                            <button onclick="selectFlight(3999)">
+                                Select
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FLIGHT 3 -->
+
+                    <div class="flight-card"
+                         data-airline="SkyJet"
+                         data-price="2499"
+                         data-duration="2.00">
+
+                        <div class="airline">
+
+                            <div class="airline-logo">
+                                🟣
+                            </div>
+
+                            <div>
+                                <b>SkyJet</b>
+                                <p>SJ 108</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="time">
+
+                            <strong>13:00</strong>
+                            <span>HYD</span>
+
+                        </div>
+
+
+                        <div class="duration">
+
+                            <span>2h 00m</span>
+
+                            <div class="line"></div>
+
+                            <small>Non-stop</small>
+
+                        </div>
+
+
+                        <div class="time">
+
+                            <strong>15:00</strong>
+                            <span>DEL</span>
+
+                        </div>
+
+
+                        <div class="price">
+
+                            <strong>₹2,499</strong>
+
+                            <small>per passenger</small>
+
+                            <button onclick="selectFlight(2499)">
+                                Select
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FLIGHT 4 -->
+
+                    <div class="flight-card"
+                         data-airline="IndiGo"
+                         data-price="3299"
+                         data-duration="2.20">
+
+                        <div class="airline">
+
+                            <div class="airline-logo">
+                                🔵
+                            </div>
+
+                            <div>
+                                <b>IndiGo</b>
+                                <p>6E 781</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="time">
+
+                            <strong>16:45</strong>
+                            <span>HYD</span>
+
+                        </div>
+
+
+                        <div class="duration">
+
+                            <span>2h 20m</span>
+
+                            <div class="line"></div>
+
+                            <small>Non-stop</small>
+
+                        </div>
+
+
+                        <div class="time">
+
+                            <strong>19:05</strong>
+                            <span>DEL</span>
+
+                        </div>
+
+
+                        <div class="price">
+
+                            <strong>₹3,299</strong>
+
+                            <small>per passenger</small>
+
+                            <button onclick="selectFlight(3299)">
+                                Select
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEAT SELECTION -->
+
+        <section id="booking" class="booking-section">
+
+            <div class="booking-grid">
+
+
+                <div class="seat-card">
+
+                    <h2>Select Your Seat</h2>
+
+                    <p>
+                        Choose your preferred seat.
+                    </p>
+
+
+                    <div class="seat-legend">
+
+                        <span>
+                            <i class="available"></i>
+                            Available
+                        </span>
+
+                        <span>
+                            <i class="selected"></i>
+                            Selected
+                        </span>
+
+                        <span>
+                            <i class="occupied"></i>
+                            Occupied
+                        </span>
+
+                    </div>
+
+
+                    <div class="plane">
+
+                        <div class="cockpit">
+                            ✈️
+                        </div>
+
+
+                        <div class="seat-row">
+
+                            <button class="seat"
+                                    onclick="selectSeat(this)">
+                                A1
+                            </button>
+
+                            <button class="seat occupied">
+                                B1
+                            </button>
+
+                            <button class="seat"
+                                    onclick="selectSeat(this)">
+                                C1
+                            </button>
+
+                        </div>
+
+
+                        <div class="seat-row">
+
+                            <button class="seat"
+                                    onclick="selectSeat(this)">
+                                A2
+                            </button>
+
+                            <button class="seat"
+                                    onclick="selectSeat(this)">
+                                B2
+                            </button>
+
+                            <button class="seat occupied">
+                                C2
+                            </button>
+
+                        </div>
+
+
+                        <div class="seat-row">
+
+                            <button class="seat"
+                                    onclick="selectSeat(this)">
+                                A3
+                            </button>
+
+                            <button class="seat"
+                                    onclick="selectSeat(this)">
+                                B3
+                            </button>
+
+                            <button class="seat"
+                                    onclick="selectSeat(this)">
+                                C3
+                            </button>
+
+                        </div>
+
+
+                        <div class="seat-row">
+
+                            <button class="seat occupied">
+                                A4
+                            </button>
+
+                            <button class="seat"
+                                    onclick="selectSeat(this)">
+                                B4
+                            </button>
+
+                            <button class="seat"
+                                    onclick="selectSeat(this)">
+                                C4
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUMMARY -->
+
+                <div class="summary-card">
+
+                    <h2>Booking Summary</h2>
+
+
+                    <div class="summary-flight">
+
+                        <div>
+                            <b>IndiGo</b>
+                            <p>6E 234</p>
+                        </div>
+
+                        <strong>₹<span id="flightPrice">2,799</span></strong>
+
+                    </div>
+
+
+                    <div class="summary-route">
+
+                        <div>
+                            <strong>06:30</strong>
+                            <span>HYD</span>
+                        </div>
+
+                        <span>→</span>
+
+                        <div>
+                            <strong>08:40</strong>
+                            <span>DEL</span>
+                        </div>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <div class="summary-line">
+                        <span>Passenger</span>
+                        <span id="passengerCount">
+                            1
+                        </span>
+                    </div>
+
+
+                    <div class="summary-line">
+                        <span>Seat</span>
+                        <span id="selectedSeat">
+                            Not selected
+                        </span>
+                    </div>
+
+
+                    <div class="summary-line">
+                        <span>Taxes & Fees</span>
+                        <span>₹350</span>
+                    </div>
+
+
+                    <hr>
+
+
+                    <div class="total">
+
+                        <span>Total</span>
+
+                        <strong>
+                            ₹<span id="totalPrice">
+                                3149
+                            </span>
+                        </strong>
+
+                    </div>
+
+
+                    <button class="book-btn"
+                            onclick="confirmBooking()">
+                        Confirm Booking
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- CONFIRMATION -->
+
+    <div id="confirmation" class="confirmation hidden">
+
+        <div class="confirmation-box">
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+            <h2>Booking Confirmed!</h2>
+
+            <p>
+                Your flight has been successfully booked.
+            </p>
+
+            <h3>
+                Have a safe journey ✈️
+            </h3>
+
+            <button onclick="closeConfirmation()">
+                Done
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
